@@ -1,0 +1,141 @@
+{
+  "id": "sim-bc03",
+  "simulated": true,
+  "cancer": "乳腺癌",
+  "scenario": "观察随访",
+  "reports": [
+    {
+      "id": "SRC-01",
+      "date": "2024-05-13",
+      "title": "乳腺外科出院小结",
+      "paragraphs": [
+        "女性，61 岁。",
+        "2024-05-07 行右乳保乳切除术及右腋前哨淋巴结活检。",
+        "术后病理为浸润性癌（非特殊型），最大径 13 mm，切缘阴性。3 枚前哨淋巴结均未见转移。",
+        "肿瘤细胞 ER 95% 阳性，PR 80% 阳性，HER2 0。"
+      ]
+    },
+    {
+      "id": "SRC-02",
+      "date": "2024-08-12",
+      "title": "辅助治疗复诊记录",
+      "paragraphs": [
+        "术后右乳放疗已于 2024-07-26 完成。",
+        "自 2024-08-01 起服用来曲唑，本次复诊自述按时服药，无关节不适。",
+        "本次未做骨密度检查。"
+      ]
+    },
+    {
+      "id": "SRC-03",
+      "date": "2025-02-18",
+      "title": "术后随访门诊",
+      "paragraphs": [
+        "近 6 周双手指间关节晨起僵硬，活动约 15 分钟后减轻，能自行穿衣。",
+        "自述因担心关节不适与用药有关，近两周漏服来曲唑 4 次，未更换药物。",
+        "今日已做双能 X 线骨密度检查，报告待回。",
+        "外院曾有腕部骨折，具体受伤经过本次未问及。"
+      ]
+    }
+  ],
+  "extractedFacts": [
+    {
+      "id": "F001",
+      "reportId": "SRC-01",
+      "type": "人口学",
+      "text": "出院记录载患者为 61 岁女性。",
+      "status": "confirmed",
+      "verbatim": "女性，61 岁。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F002",
+      "reportId": "SRC-01",
+      "type": "手术",
+      "text": "2024 年 5 月 7 日已行右乳保乳切除及右腋前哨淋巴结活检。",
+      "status": "confirmed",
+      "verbatim": "2024-05-07 行右乳保乳切除术及右腋前哨淋巴结活检。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F003",
+      "reportId": "SRC-01",
+      "type": "病理",
+      "text": "术后浸润性癌最大径 13 mm，切缘阴性，3 枚前哨淋巴结均未见转移。",
+      "status": "confirmed",
+      "verbatim": "术后病理为浸润性癌（非特殊型），最大径 13 mm，切缘阴性。3 枚前哨淋巴结均未见转移。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F004",
+      "reportId": "SRC-01",
+      "type": "分子/IHC",
+      "text": "术后标本 ER 95% 阳性、PR 80% 阳性、HER2 0。",
+      "status": "confirmed",
+      "verbatim": "肿瘤细胞 ER 95% 阳性，PR 80% 阳性，HER2 0。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F005",
+      "reportId": "SRC-02",
+      "type": "治疗",
+      "text": "2024 年 7 月 26 日完成术后右乳放疗。",
+      "status": "confirmed",
+      "verbatim": "术后右乳放疗已于 2024-07-26 完成。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F006",
+      "reportId": "SRC-02",
+      "type": "治疗",
+      "text": "2024 年 8 月开始服用来曲唑，8 月复诊时自述按时服药且无关节不适。",
+      "status": "confirmed",
+      "verbatim": "自 2024-08-01 起服用来曲唑，本次复诊自述按时服药，无关节不适。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F007",
+      "reportId": "SRC-02",
+      "type": "评估",
+      "text": "2024 年 8 月复诊时未做骨密度检查。",
+      "status": "not_done",
+      "verbatim": "本次未做骨密度检查。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F008",
+      "reportId": "SRC-03",
+      "type": "症状",
+      "text": "随访时诉双手指间关节晨僵 6 周，活动后减轻，穿衣自理。",
+      "status": "confirmed",
+      "verbatim": "近 6 周双手指间关节晨起僵硬，活动约 15 分钟后减轻，能自行穿衣。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F009",
+      "reportId": "SRC-03",
+      "type": "治疗",
+      "text": "本次随访前两周自述漏服来曲唑 4 次，未换药。",
+      "status": "confirmed",
+      "verbatim": "自述因担心关节不适与用药有关，近两周漏服来曲唑 4 次，未更换药物。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F010",
+      "reportId": "SRC-03",
+      "type": "评估",
+      "text": "本次随访已完成骨密度检查，报告待回。",
+      "status": "pending_result",
+      "verbatim": "今日已做双能 X 线骨密度检查，报告待回。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F011",
+      "reportId": "SRC-03",
+      "type": "既往史",
+      "text": "既往有腕部骨折史，受伤经过未知。",
+      "status": "confirmed",
+      "verbatim": "外院曾有腕部骨折，具体受伤经过本次未问及。",
+      "report_usage": "explicit"
+    }
+  ]
+}

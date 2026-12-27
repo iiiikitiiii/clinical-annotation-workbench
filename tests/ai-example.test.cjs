@@ -4,15 +4,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const nodeTest = require('node:test');
+const test = require('node:test');
 const { validDraft, createDraftHandler, PREFIX } = require('../server/drafts.cjs');
 const { createIntranet } = require('../server/intranet.cjs');
 const { intranetFixture } = require('./draft-fixture.cjs');
 
 const project = path.resolve(__dirname, '..');
-// 源码仓库不分发练习病例。存在任一部分时仍运行测试，确保不完整的本地材料会报错。
-const hasExample = fs.existsSync(path.join(project, 'examples/sim-bc01.mjs')) || fs.existsSync(path.join(project, 'examples/sim-bc01'));
-const test = (name, run) => nodeTest(name, { skip: hasExample ? false : '缺少独立分发的模拟病例' }, run);
 const read = file => fs.readFileSync(path.join(project, file), 'utf8');
 const compile = async () => (await import('../scripts/cases.mjs')).compileSimulation(project);
 
@@ -128,4 +125,28 @@ test('内网只为约定编号提供模拟资料，模拟病例没有共享草�
   assert.deepEqual(fs.readdirSync(site.directory), []);
   fs.writeFileSync(catalogFile, JSON.stringify([{ ...catalog[0], simulated: true }]));
   assert.throws(() => createIntranet(site), /病例编号/);
+});
+
+test('独立演示仅加载三份虚拟材料，两份练习不含已填结论、方案或草稿', async () => {
+  const { demoCases } = await import('../scripts/demo.mjs');
+  const examples = demoCases();
+  assert.deepEqual(examples.map(({entry}) => entry.id), ['sim-bc01','sim-bc02','sim-bc03']);
+  assert.deepEqual(examples.map(({docs}) => docs.length), [7,3,3]);
+  for (const { entry, details, docs } of examples) {
+    assert.equal(entry.simulated, true);
+    assert.equal(entry.source, details.id);
+    assert.equal(entry.count, docs.length);
+    assert.equal(Object.hasOwn(details, 'draft'), false);
+    assert.ok(docs.every(doc => doc.html.includes('AI 模拟病例')));
+    if (entry.id === 'sim-bc01') continue;
+    assert.equal(entry.example, false);
+    assert.equal(Object.hasOwn(details, 'seed'), false);
+    assert.equal(details.extractedFacts.length, entry.id === 'sim-bc02' ? 9 : 11);
+    assert.deepEqual(new Set(details.extractedFacts.map(f => f.status)), new Set(['confirmed','not_done','pending_result']));
+    for (const fact of details.extractedFacts) {
+      const doc = docs.find(d => d.id === fact.reportId);
+      assert.ok(doc.html.includes(fact.verbatim));
+      assert.equal(Object.hasOwn(fact, 'action'), false);
+    }
+  }
 });

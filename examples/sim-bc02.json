@@ -1,0 +1,122 @@
+{
+  "id": "sim-bc02",
+  "simulated": true,
+  "cancer": "乳腺癌",
+  "scenario": "初诊评估",
+  "reports": [
+    {
+      "id": "SRC-01",
+      "date": "2025-03-04",
+      "title": "乳腺专科初诊记录",
+      "paragraphs": [
+        "女性，52 岁。",
+        "洗澡时触及左乳肿块约 3 周，未见乳头溢液。",
+        "既往有高血压，平时在家服降压药。本次未携带药盒，药名和用量未核实。",
+        "查体见左乳外上象限一质硬肿块。右乳未触及明显包块。"
+      ]
+    },
+    {
+      "id": "SRC-02",
+      "date": "2025-03-05",
+      "title": "双侧乳腺及腋窝超声",
+      "paragraphs": [
+        "左乳 2 点方向见 24 mm × 18 mm × 15 mm 低回声肿块，边缘不规则。",
+        "左腋窝见一枚淋巴结，皮质局部厚约 4 mm，淋巴门尚可见。",
+        "当日仅对左乳肿块行粗针穿刺，未对腋窝淋巴结取样。"
+      ]
+    },
+    {
+      "id": "SRC-03",
+      "date": "2025-03-10",
+      "title": "左乳穿刺病理及免疫组化",
+      "paragraphs": [
+        "左乳肿块穿刺组织见浸润性癌（非特殊型），组织学 2 级。",
+        "ER 90% 阳性，PR 60% 阳性，HER2 2+，Ki-67 约 25%。",
+        "已追加 HER2 原位杂交检测，结果待回。"
+      ]
+    }
+  ],
+  "extractedFacts": [
+    {
+      "id": "F001",
+      "reportId": "SRC-01",
+      "type": "人口学",
+      "text": "初诊时为 52 岁女性。",
+      "status": "confirmed",
+      "verbatim": "女性，52 岁。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F002",
+      "reportId": "SRC-01",
+      "type": "症状",
+      "text": "左乳肿块约 3 周，无乳头溢液。",
+      "status": "confirmed",
+      "verbatim": "洗澡时触及左乳肿块约 3 周，未见乳头溢液。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F003",
+      "reportId": "SRC-01",
+      "type": "既往史",
+      "text": "有高血压及降压药使用史，具体药名与用量尚未核实。",
+      "status": "confirmed",
+      "verbatim": "既往有高血压，平时在家服降压药。本次未携带药盒，药名和用量未核实。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F004",
+      "reportId": "SRC-02",
+      "type": "影像",
+      "text": "超声见左乳 2 点方向不规则低回声肿块，最大径 24 mm。",
+      "status": "confirmed",
+      "verbatim": "左乳 2 点方向见 24 mm × 18 mm × 15 mm 低回声肿块，边缘不规则。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F005",
+      "reportId": "SRC-02",
+      "type": "影像",
+      "text": "左腋窝一枚淋巴结皮质局部厚约 4 mm，淋巴门可见。",
+      "status": "confirmed",
+      "verbatim": "左腋窝见一枚淋巴结，皮质局部厚约 4 mm，淋巴门尚可见。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F006",
+      "reportId": "SRC-02",
+      "type": "评估",
+      "text": "当日未行腋窝淋巴结取样。",
+      "status": "not_done",
+      "verbatim": "当日仅对左乳肿块行粗针穿刺，未对腋窝淋巴结取样。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F007",
+      "reportId": "SRC-03",
+      "type": "病理",
+      "text": "左乳穿刺病理为浸润性癌（非特殊型），组织学 2 级。",
+      "status": "confirmed",
+      "verbatim": "左乳肿块穿刺组织见浸润性癌（非特殊型），组织学 2 级。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F008",
+      "reportId": "SRC-03",
+      "type": "分子/IHC",
+      "text": "穿刺标本 ER 90% 阳性、PR 60% 阳性、HER2 2+、Ki-67 约 25%。",
+      "status": "confirmed",
+      "verbatim": "ER 90% 阳性，PR 60% 阳性，HER2 2+，Ki-67 约 25%。",
+      "report_usage": "explicit"
+    },
+    {
+      "id": "F009",
+      "reportId": "SRC-03",
+      "type": "分子检测",
+      "text": "HER2 原位杂交检测已送检，结果待回。",
+      "status": "pending_result",
+      "verbatim": "已追加 HER2 原位杂交检测，结果待回。",
+      "report_usage": "explicit"
+    }
+  ]
+}

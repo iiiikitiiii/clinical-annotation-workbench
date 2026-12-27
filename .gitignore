@@ -11,10 +11,22 @@ assets/
 .env*
 .workbuddy/
 
-# Keep case inputs, simulations, annotations and distribution packages local.
+# Only explicitly reviewed fictional exercises may enter the repository.
 data/
 cases/
-examples/
+/examples/*
+!/examples/sim-bc01.mjs
+!/examples/sim-bc01/
+/examples/sim-bc01/*
+!/examples/sim-bc01/2024-07-22_右乳穿刺病理及免疫组化.html
+!/examples/sim-bc01/2024-07-29_治疗前评估记录.html
+!/examples/sim-bc01/2025-01-02_新辅助化疗小结.html
+!/examples/sim-bc01/2025-01-10_乳腺 MRI 疗效复评.html
+!/examples/sim-bc01/2025-01-23_保乳手术记录.html
+!/examples/sim-bc01/2025-01-30_新辅助治疗后手术病理.html
+!/examples/sim-bc01/2025-02-21_术后辅助治疗门诊.html
+!/examples/sim-bc02.json
+!/examples/sim-bc03.json
 output/
 web/
 runtime/

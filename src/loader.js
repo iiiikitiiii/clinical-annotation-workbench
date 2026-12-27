@@ -7,6 +7,9 @@ import { bytesToHex } from '@noble/hashes/utils.js';
   const status = document.querySelector('#root [role="status"]');
   const query = new URLSearchParams(location.search);
   const embedded = document.getElementById('offline-data');
+  // 单文件练习页内嵌编辑器。正式站点始终从本地静态资源加载。
+  const editorScript = embedded && document.currentScript.dataset.editors
+    ? document.currentScript.dataset.editors : './assets/editors.js';
   if (location.protocol === 'file:' && !embedded) {
     location.replace(new URL('./data/offline.html' + location.search + location.hash, location.href));
     return;
@@ -102,9 +105,12 @@ import { bytesToHex } from '@noble/hashes/utils.js';
     const catalog = local ? local.catalog : await json('./catalog.json');
     requireValue(Array.isArray(catalog) && catalog.length && catalog.every(item => {
       if (!Number.isInteger(item.count) || item.count < 1) return false;
-      // 只有独立的模拟编号允许跳过共享草稿。原 case30 示例仍照常读取和保存。
-      if (item.simulated !== undefined) return item.simulated === true && item.example === true &&
-        item.source === 'sim-bc01' && item.id === item.source;
+      // 两份仅预抽的练习只在离线页开放，不能用模拟标志绕开正式病例的共享草稿。
+      if (item.simulated !== undefined) {
+        if (item.simulated !== true || item.id !== item.source) return false;
+        if (item.id === 'sim-bc01') return item.example === true;
+        return !!local && item.example === false && ['sim-bc02', 'sim-bc03'].includes(item.id);
+      }
       return /^case\d{2,}$/.test(item.source) && item.id === (item.example ? '02-30' : item.source) &&
         (item.source === 'case30') === item.example;
     }), '病例目录无效');
@@ -145,7 +151,7 @@ import { bytesToHex } from '@noble/hashes/utils.js';
       ...(example ? details.seed : newCase(details)), id, source, example, simulated, catalog, reports: details.reports,
       clinicalDraft: details.clinicalDraft,
     };
-    await loadScript('./assets/editors.js', false);
+    await loadScript(editorScript, false);
     requireValue(window.annotationEditor, '病例编辑器初始化失败');
     if (!example && details.cancer !== undefined) {
       requireValue(window.annotationEditor.CANCERS.includes(details.cancer), '病例预填癌种不在可选范围内');

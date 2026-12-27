@@ -29,12 +29,13 @@ function Steps({ top = false }: { top?: boolean }) {
 function CasePicker() {
   const { catalog, id } = data;
   if (data.simulated && catalog.length === 1) return null;
-  // 上下例只沿用原病例队列，进入练习须主动选择，避免把练习当作待标任务。
-  const queue = catalog.filter(item => !item.simulated);
-  const index = queue.findIndex(item => item.id === id);
-  const choices = (example: boolean) => queue.filter(item => item.example === example).map(item =>
-    <option key={item.id} value={item.id}>{example ? '示例 · ' : ''}{item.id} · {item.count} 份{item.start === 'ai' ? ' · AI 起稿' : item.start === 'facts' ? ' · 仅预抽' : ''}</option>);
+  // 上下例只切换同一组，正式标注与虚拟练习分别导航。
+  const regular = catalog.filter(item => !item.simulated);
   const simulations = catalog.filter(item => item.simulated);
+  const queue = data.simulated ? simulations : regular;
+  const index = queue.findIndex(item => item.id === id);
+  const choices = (example: boolean) => regular.filter(item => item.example === example).map(item =>
+    <option key={item.id} value={item.id}>{example ? '示例 · ' : ''}{item.id} · {item.count} 份{item.start === 'ai' ? ' · AI 起稿' : item.start === 'facts' ? ' · 仅预抽' : ''}</option>);
   async function select(next: string) {
     if (next === id) return;
     // 必须等本病例的最后一笔修改得到服务器确认，才能打开另一例。
@@ -51,10 +52,12 @@ function CasePicker() {
     <button type="button" aria-label="上一例" title="上一例" disabled={index <= 0}
       onClick={() => select(queue[index - 1].id)}>‹</button>
     <select aria-label="切换病例" value={id} onChange={e => select(e.currentTarget.value)}>
-      {queue.some(item => !item.example) && <optgroup label="标注病例">{choices(false)}</optgroup>}
-      {queue.some(item => item.example) && <optgroup label="示例">{choices(true)}</optgroup>}
-      {!!simulations.length && <optgroup label="AI 标注示例">
-        {simulations.map(item => <option key={item.id} value={item.id}>乳腺癌 · 模拟练习</option>)}
+      {regular.some(item => !item.example) && <optgroup label="标注病例">{choices(false)}</optgroup>}
+      {regular.some(item => item.example) && <optgroup label="示例">{choices(true)}</optgroup>}
+      {!!simulations.length && <optgroup label="虚拟病例 · 乳腺癌">
+        {simulations.map(item => <option key={item.id} value={item.id}>
+          {item.example ? '术后辅助 · 完整示例' : item.id === 'sim-bc02' ? '初诊评估 · 仅预抽' : '术后随访 · 仅预抽'}
+        </option>)}
       </optgroup>}
     </select>
     <button type="button" aria-label="下一例" title="下一例" disabled={index < 0 || index >= queue.length - 1}
@@ -101,6 +104,17 @@ function Header() {
 // 复用工作台本身的定位功能。练习时可以修改或删除条目，避免跳转到不存在的记录。
 function SimulationGuide() {
   useUI(s => s.revision);
+  if (!data.example) {
+    const firstVisit = data.id === 'sim-bc02';
+    const links = firstVisit
+      ? [['F006', '腋窝取样'], ['F009', '原位杂交']]
+      : [['F007', '上次未查'], ['F010', '本次待回']];
+    return <nav className="simulation-guide" aria-label="虚拟病例练习">
+      <strong>{firstVisit ? '区分未做和结果待回' : '对照两次骨密度检查记录'}</strong>
+      {links.map(([id, label]) => <button key={id} type="button" onClick={() => navigate(1, id)}
+        disabled={!facts.some(f => f.id === id && f.action !== 'rejected')}>{id} {label}</button>)}
+    </nav>;
+  }
   const showDecision = () => {
     navigate(3);
     editor.openPlanStage('PT001', 'PT001-S2');

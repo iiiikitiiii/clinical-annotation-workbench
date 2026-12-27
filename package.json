@@ -10,6 +10,7 @@
     "prepare:cases": "node scripts/cases.mjs",
     "prefill:clinical": "node scripts/generate-clinical.mjs",
     "dev": "npm run prepare:cases && vite",
+    "demo": "node scripts/demo.mjs",
     "typecheck": "tsc --noEmit",
     "build:app": "npm run typecheck && vite build",
     "build": "npm run typecheck && npm run prepare:cases && vite build",
