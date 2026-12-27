@@ -1,0 +1,218 @@
+/* 四个标注步骤的导航、标题、正文和底部操作共用同一栏宽。 */
+body:has(#workspace:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"])) :is(.steps,.ui-head,#workspace,.ui-bottom){width:100%;max-width:920px;margin-inline:auto}
+#workspace:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"]){padding:4px 0 16px}
+#workspace:is([data-step="1"],[data-step="2"],[data-step="4"]) .unified-callout{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;margin-bottom:12px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;color:#526079;font-size:12px;line-height:1.7}
+.unified-callout b{color:#24578e}
+.unified-callout-tag{flex:none;padding:2px 9px;border:1px solid #9db8e8;border-radius:14px;background:#eef3fc;color:#24578e;font-size:11px;font-weight:700;line-height:1.8}
+#workspace:is([data-step="2"],[data-step="4"])>.card{border:1px solid #dbe3ee;border-radius:12px;margin-bottom:14px;background:#fff;box-shadow:0 3px 14px #24344d0d;overflow:hidden}
+#workspace[data-step="2"]>.card>.hd{min-height:54px;padding:11px 16px;gap:9px;border-bottom:0;background:var(--path-heading-fill);color:#66528e}
+.fact-locator{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#40516a;font-size:12px;white-space:nowrap}
+.fact-locator .sel{flex:1;min-width:0;padding:6px 9px;font-size:12px;text-overflow:ellipsis;scroll-margin-top:14px}
+#workspace[data-step="1"] .fact-pages{justify-content:center}
+#workspace[data-step="1"]>.fact-pages:last-child{margin-bottom:0}
+.fact-pages #confirmFactPage{background:#5b4c90;border-color:#5b4c90;color:#fff;font-weight:600}
+.fact-pages #confirmFactPage:disabled{background:#f3f1f8;color:#675e78;border-color:#dcd7e6;opacity:1}
+.fact-pages .page-count{white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+#workspace[data-step="2"]>.card>.hd .cid{flex:none;padding:2px 8px;border-radius:9px;background:#66528e;color:#fff;font-size:11px;font-weight:700}
+/* 事实逐行对照。文本框沿用单元格字体和行高，焦点轮廓不占布局空间。 */
+.fact-table-scroll{max-width:100%;overflow-x:auto;border:1px solid #d8deea;border-radius:9px;scrollbar-width:thin}
+.fact-table{border-collapse:separate;border-spacing:0;width:100%;min-width:576px;table-layout:fixed;color:#263349;font-size:13px;line-height:1.55}
+/* 右侧按「待保存 / 保存 / 取消」一行留宽，其余空间优先给规范陈述。 */
+.fact-table .col-id{width:84px}.fact-table .col-review{width:118px}
+.fact-table .col-quote{width:27%}
+.fact-table :is(th,td).fact-controls-cell{padding-inline:5px}
+.fact-table .fact-choice{position:relative;min-width:0}
+.fact-table .fact-choice::after{content:"";position:absolute;right:3px;top:calc(50% - 3px);width:4px;height:4px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);pointer-events:none}
+.fact-table .fact-choice select{appearance:none;padding-inline:1px 12px;min-height:24px}
+.fact-table .fact-review-line{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.fact-table .fact-review-line .row-actions{margin:0 0 0 auto}
+@media(forced-colors:active){.fact-table .fact-choice::after{display:none}.fact-table .fact-choice select{appearance:auto;padding-inline:0}}
+.fact-table thead th{white-space:nowrap;background:#f3f3fa;color:#514b69;font-size:12px;font-weight:650;text-align:left;padding:8px;border-bottom:1px solid #d8deea}
+.fact-table tbody :is(td,th){vertical-align:top;text-align:left;border-bottom:1px solid #e3e7ee;padding:5px 8px;background:#fff}
+/* 补充入口常驻表尾，分页和确认只读取表体中的事实。 */
+.fact-table tfoot td{padding:0}
+.fact-table .fact-add{display:block;width:100%;margin:0;padding:7px 10px;border:0;border-radius:0;background:#f7f8fc;color:#345f99;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.fact-table .fact-add:hover{background:#edf2fa}
+.fact-table .fact-add:focus-visible{outline:2px solid #7566a2;outline-offset:-2px}
+.fact-table .fact-add span{position:sticky;left:10px}
+.fact-table tbody th{font-weight:400}
+.fact-table .fid{display:block;font:600 12px/1.65 system-ui;color:#4e4d79}
+.fact-table tr.fact-current>th{box-shadow:inset 3px 0 #8b83b6}
+.fact-table .cell-input{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:0;padding:1px 2px;background:transparent;color:inherit;font:inherit;line-height:inherit;outline:0;border:0;border-radius:3px}
+.fact-table textarea.cell-input{field-sizing:content;resize:none;min-height:1.65em;white-space:pre-wrap;overflow-wrap:anywhere}
+.fact-table select.fact-type{font-size:11px;color:#647289}
+.fact-table thead .statement-heading{color:#352e56;font-size:13px}
+.fact-table .fact-statement{color:#192d48;font-size:14px;font-weight:500}
+.fact-table .quote-hint{margin-left:6px;font-size:11px;font-weight:400;color:#64637c}
+.fact-table .fact-quote{color:#51617a;line-height:1.45}
+/* 预览仅限制显示高度，点击或键盘聚焦时仍在同一输入框内编辑完整原文。 */
+.fact-table .fact-quote:not(:focus,[data-hold-open]){max-height:calc(3lh + 2px);overflow-y:auto;scrollbar-width:thin}
+.fact-table select.cell-input{font-size:12px;cursor:pointer}
+.fact-table .cell-input:hover{background:#f5f6fb}
+.fact-table .cell-input:focus{outline:2px solid #7566a2;outline-offset:1px;background:white}
+.fact-table .source-link{cursor:pointer;display:block;max-width:100%;margin-top:2px;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;border:0;color:#345f99;text-align:left;font:inherit;font-size:11px}
+.fact-table .source-link:hover{text-decoration:underline}
+.fact-table .actstat{display:block;margin:0;padding:0;background:none;color:#647289;font-size:11px;line-height:1.5}
+.fact-table .conf .actstat{color:#18744d}.fact-table .corr .actstat,.fact-table .has-draft .actstat{color:#91600d}.fact-table .rej .actstat{color:#aa3434}
+.fact-table .row-actions{display:flex;gap:3px;margin-top:2px}
+.fact-table .row-actions button{border:0;background:transparent;color:#385e9a;padding:1px 3px;min-height:24px;font-size:12px;white-space:nowrap}
+.fact-table .row-actions button:hover{text-decoration:underline}
+.fact-table .row-actions .danger{color:#aa3434}
+.fact-table .row-actions .muted{color:#566275}
+.fact-table .draft-actions,.fact-table .has-draft .review-actions{display:none}
+.fact-table .has-draft .draft-actions{display:flex}
+@media(min-width:851px){
+  /* 收紧表格上方的间距，给较长的报告名称和摘录留出换行空间。 */
+  .fact-review>[role="main"]{container:review-column / inline-size}
+  .fact-review .steps{margin-bottom:12px}
+  .fact-review .ui-head{margin-bottom:10px}
+  #workspace[data-step="1"] .ui-fold>summary{padding-block:9px}
+  #workspace[data-step="1"] .unified-callout{padding-block:9px}
+  #workspace[data-step="1"] .ui-nav.fact-pages{padding-block:6px}
+  .fact-table .source-link{margin:2px 0 0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+  @container review-column (width < 480px){
+    .ui-head{display:grid;grid-template-columns:1fr 1fr}
+    .ui-head .case-cancer{justify-self:end}
+  }
+}
+@media(max-width:850px){
+  .fact-table :is(thead,tbody) :is(th,td):first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 #e3e7ee}
+  .fact-table .row-actions button,.fact-table .fact-choice select{min-height:30px}
+}
+
+#workspace[data-step="4"] .nr-card .actbtn{min-width:76px;padding:6px 13px;border:1px solid #d7dee8;border-radius:7px;background:#fff;color:#5b6675;font-size:12px}
+#workspace[data-step="4"] .nr-card .actbtn.ok{border-color:#365fbb;background:#365fbb;color:#fff}
+#workspace[data-step="4"] .nr-card .actbtn.danger{color:#cf1322}
+#workspace[data-step="2"]>.card>.hd .ttl{min-width:160px;color:#3c2f5e;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+#workspace[data-step="2"]>.card>.hd .mini-btn{border-color:#d7c8ee;background:#fff;color:#66528e}
+#workspace[data-step="2"]>.card>.hd .mini-btn:hover{background:#f0ecf8}
+#workspace[data-step="2"]>.card>.hd .mini-btn.danger{color:var(--danger)}
+#workspace[data-step="2"]>.card>.hd .fsub{color:#625572}
+#workspace[data-step="2"]>.card>.hd .fold-btn{background:#fff;border-color:#d7c8ee;color:#66528e}
+#workspace[data-step="2"]>.card>.hd:hover .fold-btn{background:#f0ecf8;border-color:#b5a2d8}
+#workspace[data-step="2"]>.card>.hd:focus-visible,#workspace[data-step="2"]>.card>.hd:focus-visible .fold-btn{outline-color:#66528e}
+.review-card>.hd :is(.done-badge,.todo-badge,.optional-badge){padding:3px 9px;border-radius:10px;font-size:10px;white-space:nowrap}
+#workspace[data-step="2"]>.card>.hd .done-badge{background:var(--ok-soft);color:#087143}
+#workspace[data-step="2"]>.card>.hd .todo-badge{background:#fff3d9;color:#885200}
+#workspace:is([data-step="2"],[data-step="4"])>.card>.bd{padding:0}
+#workspace:is([data-step="2"],[data-step="4"])>.card>.bd>.row{grid-template-columns:132px minmax(0,1fr);gap:12px;margin:0;padding:13px 16px;border-bottom:1px solid #edf0f5}
+#workspace:is([data-step="2"],[data-step="4"])>.card>.bd>.row>.lb{padding-top:9px;color:#5b6675;font-size:11px;font-weight:700}
+#workspace:is([data-step="1"],[data-step="2"],[data-step="4"]) :is(.inp,.sel,.ta){border-color:#d7e1ec;border-radius:8px;background:#fff}
+#workspace[data-step="2"] .jc-choice span{padding:4px 12px;border-radius:14px;font-size:12px}
+#workspace[data-step="2"] .jc-choice input:checked+span{border-color:#365fbb;background:#365fbb;color:#fff;box-shadow:none}
+#workspace[data-step="2"] .jc-gap{margin:0;border-left:0;border-top:1px solid #edf0f5;background:#fafcff}
+#workspace[data-step="2"] .jc-gap-item{padding:9px;border:1px solid #dce5f1;border-radius:8px;background:#fff}
+#workspace:is([data-step="1"],[data-step="2"],[data-step="4"]) :is(.toolbar,.ui-nav){gap:8px;margin-bottom:12px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:#fafbfc;color:#5b6675}
+#workspace:is([data-step="1"],[data-step="2"],[data-step="4"]) .ui-nav{display:flex;align-items:center;flex-wrap:wrap}
+#workspace:is([data-step="1"],[data-step="2"],[data-step="4"]) .ui-nav .sel{flex:1;width:auto;min-width:150px;padding:7px 9px;font-size:12px}
+#workspace:is([data-step="1"],[data-step="2"],[data-step="4"]) .toolbar .mini-btn,#workspace:is([data-step="1"],[data-step="2"],[data-step="4"]) .ui-nav .ui-btn{padding:6px 10px;border-color:#d7dee8;background:#fff;color:#40516a}
+.card-nav .ui-btn:disabled{cursor:default;opacity:.48}
+.card-nav .sel{max-width:100%;text-overflow:ellipsis}
+/* 在长结论里也能直接翻条，不用先滚回首条。 */
+#workspace[data-step="2"] .card-nav{position:sticky;top:0;z-index:5}
+#workspace[data-step="2"] :is(.review-card,.review-card :is(summary,button,input,select,textarea)){scroll-margin-top:70px}
+.fold-tools{font-size:13px}
+.fold-count{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){
+  #workspace[data-step="2"] :is(.review-card,.review-card :is(summary,button,input,select,textarea)){scroll-margin-top:108px}
+  #workspace:is([data-step="2"],[data-step="4"]) .card-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #workspace:is([data-step="2"],[data-step="4"]) .card-nav .sel{width:100%;grid-column:1/-1;grid-row:1;min-width:0}
+  #workspace:is([data-step="2"],[data-step="4"]) .card-nav .ui-btn{padding-inline:3px;white-space:nowrap}
+  .fold-tools>span:first-child{flex-basis:100%}
+}
+@media(max-width:360px){
+  #workspace[data-step="1"] .ui-nav.fact-pages{gap:4px;padding-inline:4px}
+  #workspace[data-step="1"] .fact-pages .ui-btn{padding-inline:4px}
+}
+/* 待补充事项只占一个翻条位置，直接在整栏内书写。 */
+#workspace[data-step="2"] .judgment-add-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr));gap:10px;margin-bottom:16px}
+#workspace[data-step="2"]>.card>.hd .optional-badge{color:#605279;background:#fff}
+#workspace[data-step="2"]>.missing-info-card>.hd .ttl{order:0;flex-basis:auto}
+.pending-fields{padding:13px 16px}
+.pending-fields .ta{display:block;min-height:calc(7lh + 22px);line-height:1.75;padding:10px 12px;field-sizing:content;max-height:max(12em,52vh)}
+/* 窄屏下示例会换行，空框须能读完整段灰字。 */
+.pending-fields .ta:placeholder-shown{max-height:none}
+.pending-fields .hint{margin-top:7px}
+.pending-fields .ta::placeholder{color:#657184;opacity:1}
+/* 依据表单实际可用宽度排版，左侧事实池展开时也要能看全 TNM 选项。 */
+.clinical-fixed{container-type:inline-size;min-width:0}
+.clinical-record{display:grid;align-items:end;gap:8px;position:relative;min-width:0}
+.clinical-record+.clinical-record{margin-top:10px}
+.tnm-record{grid-template-columns:minmax(0,1.7fr) minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}
+.typing-record{grid-template-columns:repeat(2,minmax(0,1fr))}
+.typing-record.with-site{grid-template-columns:minmax(85px,.55fr) repeat(2,minmax(0,1fr))}
+.clinical-record:has(.clinical-remove){padding-right:30px}
+.clinical-choice{display:grid;gap:4px;min-width:0;color:#536480;font-size:12px;font-weight:600}
+.review-card .clinical-choice .sel{width:100%;min-width:0;height:38px;padding:6px;font-size:13px;font-weight:400}
+.clinical-choice .sel[data-pending=true]{color:#66758b}
+.clinical-choice option{color:#193354}
+.clinical-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:5px}
+.clinical-remove,.clinical-add{background:transparent;border:0;cursor:pointer;border-radius:5px}
+.clinical-remove{position:absolute;bottom:5px;right:0;width:26px;height:28px;padding:0;color:#9f3c48;font-size:17px}
+.clinical-remove:hover{background:#fff0f2}
+.clinical-add{flex:none;padding:4px;color:#654d92;font-size:12px}
+.clinical-add:hover{background:#f6f3fb}
+.clinical-sources{min-width:0;font-size:12px;color:#5b6675;overflow-wrap:anywhere}
+@container (max-width:645px){
+ .tnm-record{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tnm-record .clinical-choice:first-child{grid-column:span 2}
+ .tnm-record .clinical-choice:nth-child(5){grid-column:3;grid-row:1}
+ .typing-record.with-site{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .typing-record.with-site .clinical-choice:first-child{grid-column:1/-1}
+}
+@container (max-width:455px){
+ .typing-record,.typing-record.with-site{grid-template-columns:minmax(0,1fr)}
+ .clinical-record+.clinical-record{border-top:1px solid #edf0f5;padding-top:10px}
+ .clinical-record:has(.clinical-remove){padding-right:0}
+ .clinical-remove{top:0;bottom:auto;height:20px}
+ .clinical-record+.clinical-record .clinical-remove{top:10px}
+ .review-card .clinical-choice .sel{padding-inline:4px}
+}
+.clinical-sources summary{width:fit-content;color:#66528e;cursor:pointer;line-height:1.6}
+.clinical-sources .draft-warning{color:#935200}
+.clinical-sources div{margin-block:5px;line-height:1.6}
+#workspace:is([data-step="1"],[data-step="4"])>.add-btn,
+#workspace[data-step="2"] .judgment-add-actions>.add-btn{width:100%;padding:11px 14px;border:1px dashed #9db8e8;border-radius:9px;background:#f5f9ff;color:#24578e}
+#workspace:is([data-step="1"],[data-step="4"])>.add-btn:hover,
+#workspace[data-step="2"] .judgment-add-actions>.add-btn:hover{border-style:solid;background:#eef3fc}
+#workspace[data-step="1"] .revstat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#workspace[data-step="1"] .revstat>div{min-width:0;padding:10px 6px;border:1px solid #d8e4f4;border-radius:8px;background:#f5f9ff}
+#workspace[data-step="1"] .revstat b{font-size:19px}
+#workspace[data-step="1"] .ui-fold{margin-bottom:12px;border:1px solid #e2e8f0;border-radius:9px;background:#fff;overflow:hidden}
+#workspace[data-step="1"] .ui-fold>summary{padding:9px 12px;background:#fafbfc;color:#526079;cursor:pointer}
+#workspace[data-step="1"] .ui-fold>.card{margin:0;border:0;border-radius:0;box-shadow:none}
+@media(max-width:850px){
+ body:has(#workspace:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"])) .layout>*{min-width:0}
+ body:has(#workspace:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"])) .ui-head{flex-wrap:wrap;gap:8px}
+ body:has(#workspace:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"])) .ui-head h2{flex:1 1 160px}
+ body:has(#workspace:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"])) .steps-top{flex-wrap:wrap}
+ #workspace:is([data-step="1"],[data-step="2"],[data-step="4"]) .ui-nav .sel{min-width:0;flex:1 1 140px}
+}
+@media(max-width:600px){
+ body:has(#workspace:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"])) .topbar{align-items:flex-start}
+ body:has(#workspace:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"])) .topbar .spacer{display:none}
+ .topbar .case-actions{margin-left:auto}
+ body:has(#workspace:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"])) .topbar .steps-top{order:4;flex:1 1 100%;justify-content:flex-start}
+ body:has(#workspace:is([data-step="1"],[data-step="2"],[data-step="3"])) .steps{gap:4px}
+ body:has(#workspace:is([data-step="1"],[data-step="2"],[data-step="3"])) .step{padding:10px 2px;font-size:11px}
+ body:has(#workspace:is([data-step="1"],[data-step="2"],[data-step="3"])) .step .n{margin-right:2px}
+ #workspace[data-step="2"] .jf-item{grid-template-columns:auto minmax(0,1fr)}
+ #workspace[data-step="2"] .jf-item .mini-btn{grid-column:2;justify-self:start}
+}
+@media(max-width:760px){
+ #workspace:is([data-step="2"],[data-step="4"])>.card>.bd>.row{grid-template-columns:1fr;gap:5px;padding:12px 14px}
+ #workspace:is([data-step="2"],[data-step="4"])>.card>.bd>.row>.lb{padding-top:0}
+ #workspace[data-step="1"] .revstat{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #workspace[data-step="2"]>.card>.hd{padding:11px 13px}
+ #workspace[data-step="2"]>.card>.hd .ttl{min-width:120px;font-size:13px}
+ #workspace:is([data-step="1"],[data-step="2"],[data-step="4"]) .unified-callout{flex-direction:column;gap:6px}
+}
+#close-fact-drawer{margin-left:auto}
+.case-actions{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.case-actions .export-json{display:inline-flex;align-items:center;gap:6px;background:#365fbb;border-color:#365fbb;color:#fff;font-weight:600}
+.case-actions .export-json:hover{background:#284d9f;border-color:#284d9f}
+.case-actions .export-json:focus-visible{outline:2px solid #365fbb;outline-offset:3px}
+@media(max-width:380px){
+  .topbar .case-actions{gap:5px}
+  .case-actions .ui-btn{padding:7px 8px}
+}

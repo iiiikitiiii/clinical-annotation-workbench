@@ -1,0 +1,47 @@
+/* 使用原生按钮保持键盘可达，同时沿用原列表的排版。 */
+button.fact-choice-link{display:block;text-align:left;color:inherit;font:inherit;width:100%}
+button.fact-choice-link .ftext{display:block}
+button.rx-sc,button.chip{font-family:inherit}
+.tag button.x{background:none;border:0;padding:0;line-height:inherit;font:inherit}
+button:focus-visible,.fact-choice-link:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* 两个标注步骤共享一列独立滚动的清单，收起后主区域维持原来的阅读宽度。 */
+.annotation-layout [role="main"]{min-width:0}
+.annotation-layout .left-stack{height:calc(100dvh - 32px)}
+.annotation-layout .panel.left>h3{padding:9px 12px;background:var(--path-heading-fill);color:#413262;gap:10px;flex:none}
+.annotation-layout .panel.left>h3 .mini-btn{padding:4px 10px;font-size:12px;margin-left:auto}
+.annotation-layout .panel.left .search{padding:8px 10px;font-size:13px;margin-bottom:6px}
+.annotation-layout .panel.left .chip{font-size:12px}
+.annotation-layout .left #factTools{padding:10px 12px 0}
+.annotation-layout #typeChips{max-height:86px;overflow-y:auto;scrollbar-width:thin;margin-bottom:4px}
+.annotation-layout .link-current{padding:5px 0 8px;color:#655a7c;font-size:12px;border-bottom:1px solid var(--line)}
+.annotation-layout .fact-choice-link{padding:9px 8px;margin:0;border:0;border-bottom:1px solid #eeebf4;border-radius:0}
+.annotation-layout .fact-choice-link:hover{background:#faf9fd}
+.annotation-layout .fact-choice-link.sel{background:#f5f2fb;box-shadow:inset 3px 0 var(--purple)}
+.annotation-layout .fact-choice-link:focus-visible{outline-offset:-2px}
+.annotation-layout .fact-choice-link .fh{justify-content:flex-start}
+.annotation-layout .fact-choice-link .fid{color:#62508c}
+.annotation-layout .fact-choice-link .ftext{font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.annotation-layout .fact-pending{font-size:11px;color:#8a5a0e}
+.annotation-layout .fact-select-mark{margin-left:auto;font-size:12px;font-weight:600;color:var(--purple)}
+.annotation-layout .fact-choice-link:not(.sel) .fact-select-mark{font-size:15px;line-height:1}
+@media(min-width:851px){
+  .layout.annotation-layout.show-left{max-width:1390px;grid-template-columns:clamp(276px,25vw,372px) minmax(0,1fr)}
+  .layout.annotation-layout.show-left.show-right{max-width:1600px;grid-template-columns:clamp(254px,22vw,346px) minmax(0,1fr) clamp(200px,18vw,264px)}
+  .annotation-layout [role="main"]{container-type:inline-size}
+  @container(max-width:660px){
+    #workspace[data-step="2"]>.card>.bd>.row,.rx-page .row,.jb-fields{grid-template-columns:minmax(0,1fr);gap:5px}
+    #workspace[data-step="2"]>.card>.bd>.row>.lb{padding-top:0}
+  }
+}
+@media(min-width:851px) and (max-width:1120px){
+  .layout.annotation-layout{padding-inline:14px;gap:12px}
+  .layout.annotation-layout.show-left.show-right{grid-template-columns:254px minmax(0,1fr)}
+  .annotation-layout.show-left .right{grid-column:2;position:static}
+}
+@media(max-width:850px){
+  .layout.annotation-layout.show-left .left-stack{height:clamp(268px,42dvh,380px);grid-template-rows:minmax(0,1fr)}
+  .annotation-layout .left-stack .left{max-height:none}
+  .annotation-layout #typeChips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
+  .annotation-layout #typeChips button{flex:none}
+}

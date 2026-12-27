@@ -1,0 +1,93 @@
+/* 正向候选与负向规则共用第四步，展开后才显示生成操作。 */
+.rubric-gen{margin:0 0 14px;border:1px solid #d7c8ee;border-radius:10px;background:#fff;overflow:hidden;color:#344560}
+.rubric-gen summary{cursor:pointer;font-size:13px;font-weight:600;color:#514078}
+.rubric-gen>summary{padding:11px 14px;background:linear-gradient(100deg,#f7f4fc,#fff);color:#3c2f5e}
+.rubric-gen .gen-muted{font-size:12px;font-weight:400;color:#696080;margin-left:8px}
+.gen-body{padding:12px 15px;font-size:13px}
+.gen-body p{margin:3px 0 8px}
+.gen-body details{padding:8px 0;border-top:1px solid #ebe6f3}
+.gen-body .gen-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:9px 0}
+.gen-body .gen-actions .inp{flex:1 1 195px;width:0;min-width:0;height:34px}
+.gen-body .ui-btn{white-space:nowrap}
+.gen-body .gen-run{color:#fff;background:#365fbb;border-color:#365fbb}
+.gen-body pre{font:12px/1.6 Consolas,monospace;max-height:215px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;background:#f7f9fc;padding:8px}
+.gen-body article{border-top:1px solid #edf0f5;margin-top:9px;padding:10px 0 2px}
+.gen-body .gen-id{font-weight:600;font-size:12px;color:#66528e;margin-right:9px}
+.gen-body .gen-source{font-size:12px;color:#606d82;margin-top:3px}
+.gen-body .gen-warn{color:#995407}
+.gen-body .gen-error{color:#b11b2a}
+.gen-body button:disabled{opacity:.65;cursor:wait}
+
+/* 步骤栏和标注控件复用前三步样式，仅补充规则特有的分值、依据预览和编辑布局。 */
+button.st-top,button.step{background:transparent;line-height:inherit}
+.steps-top{flex-wrap:wrap}
+body:has(#workspace[data-step="4"]) .ui-bottom{gap:10px}
+#workspace[data-step="4"],.nr-editor{overflow-wrap:anywhere}
+.nr-counts,.nr-filters{font-size:12px}
+.nr-counts{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;flex:1 1 auto}
+.nr-counts b,.nr-counts strong{color:#24578e}
+.nr-counts>*{white-space:nowrap}
+#workspace[data-step="4"] .nr-filters .sel{flex:0 1 138px;min-width:112px}
+.nr-filters .ui-btn{white-space:nowrap}
+.review-card>.hd:focus-visible{outline:2px solid white;outline-offset:-4px}
+#workspace[data-step="4"]>.nr-card{border-color:#d7c8ee}
+.nr-card>.hd{min-height:54px;border-bottom:0}
+.nr-card[open]>.hd{border-bottom:1px solid #ebe5f4}
+.nr-card>.hd .fold-btn{background:#fff;border-color:#d7c8ee;color:#66528e}
+.nr-card>.hd:hover .fold-btn{background:#f0ecf8;border-color:#b5a2d8}
+.nr-card>.hd:focus-visible,.nr-card>.hd:focus-visible .fold-btn{outline-color:#66528e}
+.nr-card .todo-badge{background:#fff3d9;color:#885200}
+.nr-card .done-badge{background:var(--ok-soft);color:#087143}
+.nr-card .ttl,.nr-card .vl{white-space:pre-wrap}
+.nr-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:#59457b;font-size:10px}
+.nr-category,.nr-severity{background:#f0ecf8;border-radius:10px;padding:3px 9px}
+.nr-category{max-width:155px}
+.nr-severity{white-space:nowrap}
+.nr-penalty{white-space:nowrap;padding:2px 4px;color:#b42330;font-size:12px;font-weight:700}
+.nr-missing{border-radius:10px;padding:3px 9px;background:#fff1f0;color:#b42330;font-size:10px}
+#workspace[data-step="4"]>.nr-card>.bd:not(.nr-editor)>.row>.lb{padding-top:2px}
+.nr-evidence{display:flex;align-items:baseline;gap:5px 12px;flex-wrap:wrap}
+.nr-link{color:var(--brand);background:none;border:0;padding:0;font-size:13px;line-height:1.8;text-align:left;overflow-wrap:anywhere}
+.nr-link:hover,.nr-link[aria-expanded="true"]{text-decoration:underline;text-underline-offset:3px}
+.nr-preview{flex-basis:100%;color:#526079;font-size:13px;line-height:1.7;border-left:3px solid #7ca7de;padding:6px 10px;margin-block:4px;background:#f5f9ff}
+.nr-warning{color:var(--danger)}
+.nr-actions{margin:0;padding:12px 16px;gap:8px}
+.nr-empty{text-align:center;padding:28px 12px;color:var(--sub)}
+.nr-card{scroll-margin-top:14px}
+.nr-editor .row[hidden]{display:none!important}
+.nr-editor .ta{min-height:64px;line-height:1.55}
+.nr-editor .sel,.nr-editor .inp{height:42px}
+.nr-score-fields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.nr-score-fields .lb{padding-top:0;font-size:11px;font-weight:700}
+.nr-picker{margin-bottom:0}
+.nr-picker .jf-option b{white-space:normal;overflow-wrap:anywhere}
+.nr-picker .jf-option{grid-template-columns:auto minmax(38px,max-content) minmax(0,1fr)}
+.nr-picker summary span{margin-left:10px;font-size:12px;color:var(--sub)}
+.nr-choice input{accent-color:var(--brand)}
+@media(max-width:760px){
+  .review-card .hd .ttl{order:1;flex-basis:100%}
+  .review-card .hd .mini-btn:first-of-type,.review-card:not([open]) .hd .danger{margin-left:auto}
+  .nr-meta,.review-card .fsub{order:2;flex-basis:100%}
+  .nr-category{max-width:none}
+  .nr-penalty{margin-left:auto}
+  .nr-counts{flex-basis:100%}
+  #workspace[data-step="4"] .nr-filters .sel{flex:1 1 40%}
+  .nr-actions{padding:12px 14px}
+}
+@media(max-width:600px){
+  .topbar .steps-top{order:4;flex-basis:100%;justify-content:flex-start}
+  .topbar .st-top{padding:4px 6px;font-size:11px}
+  .topbar .st-top:not(.on):not(.done){color:#626e82}
+  /* 手机只保留顶部同一组入口，避免重复显示步骤。 */
+  body:has(#stepsTop button) .steps{display:none}
+  #workspace[data-step="4"] .nr-counts{display:grid;grid-template-columns:repeat(3,1fr);row-gap:4px}
+  #workspace[data-step="4"]>.nr-card>.hd{gap:6px}
+  .nr-score-fields{gap:7px}
+  .nr-picker .jf-option{grid-template-columns:auto minmax(0,1fr)}
+  .nr-picker .jf-option span{grid-column:2}
+}
+@media(max-width:380px){
+  .topbar .steps-top:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
+  body:has(#workspace[data-step="4"]) .ui-head h2{flex-basis:100%}
+  body:has(#workspace[data-step="4"]) .ui-bottom{flex-direction:column}
+}

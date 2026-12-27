@@ -1,0 +1,225 @@
+/* ========== v4：处方卡片式方案标注 ========== */
+.case-cancer{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#526079}
+.case-cancer[hidden]{display:none}
+.case-cancer select{max-width:8em;padding:5px 7px;border:1px solid #d7dce7;border-radius:6px;background:#fff;color:inherit;font:inherit}
+/* 已出现的问题属于病例，和下方的抗肿瘤治疗计划分别展示。 */
+.care-list,.plan-list{margin-bottom:12px;border:1px solid #e0d9ee;border-radius:10px;background:#fff}
+.care-header,.pz-sum{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:var(--path-heading-fill);padding:10px 13px;color:#443660}
+.care-header{border-radius:10px}
+.care-header h3,.pz-sum h3{margin:0;font-size:14px;line-height:1.6;color:#3c2f5e}
+.care-header .mini-btn{margin-left:auto;color:#58418a;border-color:#d7cce9;white-space:nowrap}
+.care-item{border-top:1px solid #ebe6f1;scroll-margin-block:14px}
+.care-head,.care-toggle{display:flex;align-items:center;gap:9px}
+.care-head{padding:5px 13px}
+.care-toggle{flex:1;min-width:0;padding:8px 0;background:none;border:0;color:#42385b;text-align:left;font-size:13px}
+.care-toggle::before{content:"";width:7px;height:7px;margin:0 3px 0 2px;flex:none;border:solid #776299;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.care-toggle[aria-expanded=true]::before{transform:translateY(-2px) rotate(45deg)}
+.care-toggle b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.care-count{font-size:12px;color:#655d78;margin-left:auto;white-space:nowrap}
+.care-fields{padding:2px 14px 14px}
+.care-fields .row{grid-template-columns:105px minmax(0,1fr);gap:12px;align-items:baseline;margin:0}
+.care-fields .row+.row{margin-top:9px}
+.care-fields .lb{font-size:12px;font-weight:600;line-height:1.6;color:#5b6675}
+.care-fields small{font-size:11px;color:#757185;font-weight:400}
+.care-fields .ta{width:100%;min-width:0;min-height:38px;max-height:230px;field-sizing:content;line-height:1.55;padding:8px 10px;resize:vertical}
+.care-fields .ta::placeholder{color:#788497}
+.care-fields .care-plans{min-width:0;gap:6px}
+.care-fields .care-plans .sel{width:auto;min-width:0;max-width:min(100%,260px);font-size:12px;padding:5px 8px}
+.care-plans .hint{margin:0;color:#6b7280}
+.care-fields .care-plans .pz-ref{display:inline-flex;align-items:center;min-width:0;max-width:100%;padding:3px 5px 3px 9px;font-size:12px}
+.care-plans .pz-ref-open{min-width:0;overflow-wrap:anywhere}
+.care-plans .pz-ref .pz-unlink{flex:none;width:23px;height:23px;font-size:15px;line-height:1}
+@media(max-width:700px){
+  .care-header,.pz-sum{padding:9px 10px;gap:6px}
+  .care-header h3,.pz-sum h3{font-size:13px}
+  .care-head{padding:5px 10px;gap:6px}
+  .care-toggle{gap:6px}
+  .care-count{font-size:11px}
+  .care-fields{padding:3px 10px 12px}
+  .care-fields .row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .care-fields .lb{padding:0}
+  .care-plans .pz-ref .pz-unlink{width:29px;height:29px}
+}
+/* 与阶段移动手柄一致。触屏保留列表纵向滚动，手柄可用于跨栏拖动。 */
+.plan-sidebar .left{display:flex;flex-direction:column}
+.plan-sidebar .left .source-tools{padding:10px 12px 4px}
+.plan-sidebar .source-tools .hint{color:#645c75}
+.source-section-title{display:flex;align-items:center;gap:7px;padding:7px 12px;font-size:13px;font-weight:650;color:#493966}
+.source-section-title span{color:#7e7198;font:500 12px system-ui}
+.source-list{min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.source-plans{flex:0 1 auto;max-height:35%;border-bottom:1px solid var(--line)}
+.source-templates{flex:1}
+.source-list>.hint{padding:0 12px 10px}
+.tpl-groups{display:flex;gap:5px;flex-wrap:wrap;padding:0 12px 8px;border-bottom:1px solid var(--line)}
+.tpl-groups button{font:inherit;font-size:12px;line-height:1.6;background:#fff;color:#55446e;border:1px solid #ddd7e9;border-radius:14px;padding:3px 9px}
+.tpl-groups button[aria-pressed="true"]{background:#66528e;color:#fff;border-color:#66528e}
+.plan-source{display:flex;align-items:center;gap:5px;margin-inline:8px;border-bottom:1px solid #efedf5}
+.plan-source:last-child{border-bottom:0}
+.plan-source:hover,.plan-source:focus-within{background:#f7f5fc}
+.source-open{display:flex;align-items:center;gap:6px;flex:1;min-width:0;border:0;background:none;text-align:left;color:#28344c;padding:9px 0;cursor:grab;user-select:none}
+.source-open:focus-visible{outline-offset:-2px}
+.source-open.drag-origin{opacity:.55}
+.source-caption{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.source-caption b{font-size:13px;line-height:1.45;font-weight:600}
+.source-caption small{font-size:11px;line-height:1.5;color:#69647d}
+.plan-grip{display:flex;align-items:center;justify-content:center;align-self:stretch;min-width:18px;color:#897da5;font-size:17px;touch-action:none}
+.source-add{position:relative;display:grid;place-items:center;border-radius:6px;color:#685890;border:1px solid #e5dfef;width:26px;height:26px;font-size:16px}
+.source-add:hover,.source-add:focus-within{border-color:#7b6a9e;background:#f2eefc}
+.source-add:has(select:disabled){opacity:.4}
+.source-add select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.plan-drag-preview{position:fixed;inset:0 auto auto 0;pointer-events:none;max-width:min(285px,80vw);padding:9px 14px;z-index:100;background:white;color:#49366e;font-size:13px;font-weight:600;border:1px solid #9d8ac3;border-radius:9px;box-shadow:0 6px 16px #3b235926;overflow-wrap:anywhere}
+.dragging-plan,.dragging-plan *{cursor:grabbing!important;user-select:none}
+.dragging-plan .pz-stage.plan-drop-target{outline:2px solid #8060b3;outline-offset:-3px;background:#faf8fe}
+.dragging-plan .pz-stage.plan-drop-target .pz-stage-head{background:#f2edfc}
+.dragging-plan [data-plan-branch].plan-drop-target{outline:2px solid #936125;outline-offset:-2px;background:#fff8eb;border-radius:6px}
+.plan-drop-choices{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:9px 14px;background:#faf8fe;color:#54436f;font-size:12px;overflow-wrap:anywhere}
+.plan-drop-choices strong{font-weight:600}
+.plan-drop-choices .mini-btn{white-space:normal;text-align:left;line-height:1.5;overflow-wrap:anywhere;max-width:100%;padding:6px 10px}
+.plan-drop-choices .mini-btn:disabled{opacity:.55;cursor:default}
+.pending-template{color:#66528e;background:#f8f6ff}
+@media(max-width:850px),(pointer:coarse){
+  .plan-grip{min-width:28px;min-height:34px}
+  .source-add{width:34px;height:34px}
+}
+@media(max-width:850px),(max-height:620px){
+  .plan-sidebar .left{overflow-y:auto}
+  .plan-sidebar .left>*{flex:none}
+  .source-list{max-height:none;overflow:visible}
+  .tpl-groups{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  .tpl-groups button{flex:none}
+}
+/* 一个位置只展开一份表单，复用阶段或分支的宽度。 */
+.use-restrictions>summary,.stage-advanced>summary{width:fit-content;max-width:100%;cursor:pointer;font-size:12px;font-weight:600;line-height:2;color:var(--purple)}
+.use-context,.use-evidence,.restriction-row{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;min-width:0}
+.use-evidence .mini-btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+/* 方案按使用位置汇总。名称展开表单，右侧位置链接直接返回对应阶段或分支。 */
+.plan-list{container:plan-list / inline-size}
+.plan-list ul{list-style:none;margin:0;padding:0}
+.plan-list li{border-top:1px solid #ebe6f1}
+.plan-list-row{display:grid;grid-template-columns:minmax(0,1fr) 6em minmax(0,1.12fr);gap:6px 16px;align-items:center;padding:6px 14px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.plan-list-row:has([aria-expanded=true]){background:#faf8fd}
+.plan-list-empty{margin:0;padding:14px;color:#625970;font-size:13px;line-height:1.65}
+.plan-list-row button{border:0;background:none;padding:5px 0;min-width:0;min-height:32px;text-align:left;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.plan-list-toggle{display:flex;align-items:baseline;gap:9px;color:#443660;scroll-margin-block:76px}
+.plan-list-toggle::before{content:"";flex:none;width:7px;height:7px;border:solid #776299;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.plan-list-toggle[aria-expanded=true]::before{transform:translateY(-2px) rotate(45deg)}
+.plan-list-toggle .rx-id{flex:none;font-size:12px;color:#66528e}
+.plan-list-toggle strong{min-width:0}
+.plan-list-type,.plan-list-places small{color:#655d78;font-size:12px}
+.plan-list-places{display:grid;min-width:0}
+.plan-list-places button{color:#285c98}
+.plan-list-places button+button{border-top:1px solid #f0edf6}
+.plan-list-places small{display:block;line-height:1.55;margin-top:2px}
+.plan-list-row button:is(:hover,:focus-visible) :is(strong,span:not(.rx-id)){text-decoration:underline;text-underline-offset:3px}
+.plan-list-pending{font-size:12px;color:#89591c}
+.plan-list .rx-card{border-bottom:0}
+.scene-help{display:block;margin-top:4px;color:#6d637d;font-size:12px;line-height:1.5}
+@container plan-list (max-width:600px){
+  .plan-list-row{grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:6px 10px}
+  .plan-list-places{grid-column:1/-1;padding-left:18px}
+  .plan-list-places button{font-size:12px}
+  .plan-list-pending{padding:2px 0 5px}
+}
+[data-inline-plan]:empty{display:none}
+[data-inline-plan],.gap-result-compact>[data-stage-plan-rels]{min-width:0;flex-basis:100%;width:100%}
+.rx-card{min-width:0;border-block:1px solid #e5deef;background:#fff;color:#293850;line-height:1.5;overflow-wrap:anywhere;scroll-margin-top:76px}
+.rx-hd{padding:8px 12px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:12px;color:#554b66}
+.inline-editor .rx-hd>b{font-size:13px;color:#443660}
+.inline-editor [data-close-plan]{margin-left:auto}
+.use-context,.use-evidence{font-size:12px;color:#625970}
+.use-context{padding:7px 14px}
+.use-context .sel{min-width:0;width:auto;max-width:100%;margin-left:auto;font-size:12px}
+.use-evidence{margin-bottom:8px}
+.use-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px 12px}
+.patient-fields .use-choices .row{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start;min-width:0}
+.patient-fields .use-choices :is(.lb,.vl,.inp,.sel){min-width:0;width:100%;max-width:none;padding-block:0}
+.patient-fields .use-choices :is(.inp,.sel){height:32px;font-size:12px}
+.use-restrictions{border-top:1px solid #e8e2ef;padding-top:5px;margin-top:10px}
+.use-restrictions [role=alert]{color:var(--danger)}
+.restriction-row{margin-top:7px}
+.restriction-row :is(.sel,.inp){flex:1 1 175px;min-width:0}
+.restriction-row .mini-btn{margin-left:auto}
+.rx-hd{background:#faf9fd}
+.rx-hd .attribute-toggle{margin-left:auto;color:#58418a;border-color:#d7cce9;background:#fff}
+.rx-hd .mini-btn{padding:5px 10px}
+.fixed-summary{margin:0;padding:0 16px;font-size:13px;color:#293850}
+.fixed-summary>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid #efedf5}
+.fixed-summary dt{font-weight:600;color:#5c536e}
+.fixed-summary dd{margin:0;line-height:1.7;overflow-wrap:anywhere}
+.fixed-summary dd>div+div{margin-top:2px}
+.fixed-summary dd span{color:#596682}
+.fixed-summary a{color:#325d99;font-size:12px;text-decoration:none}
+.fixed-summary a:hover{text-decoration:underline}
+.fixed-summary strong{color:#503e78}
+.fixed-summary .check-text{white-space:pre-wrap}
+.fixed-summary .template-review{font-size:12px;color:#905313}
+.patient-fields{padding:0 14px;border-top:1px solid #efedf5;background:#fcfbfe}
+.patient-fields>summary{cursor:pointer;padding:10px 2px;font-size:13px;font-weight:600;color:#594879}
+.patient-fields>summary span{font-size:12px;color:#68617a;font-weight:400;margin-left:8px}
+.patient-fields .rx-sec,.attribute-editor .rx-sec{font-size:13px}
+.patient-fields .rx-sec{padding:10px 0}
+.patient-fields .rx-sec .row,.attribute-editor .rx-sec .row{margin-bottom:8px}
+.attribute-editor .classify{margin:0;background:transparent;padding:0}
+.fixed-detail-fields,.fixed-drug-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,198px),1fr));gap:8px 12px;margin-bottom:8px}
+.fixed-detail-fields label{font-weight:500;color:#5c536e}
+.plan-checks label{min-width:0;overflow-wrap:anywhere}
+.drug-checks{container:drug-checks / inline-size}
+.drug-checks summary{width:fit-content;cursor:pointer;color:var(--purple);font-weight:600;line-height:2}
+.drug-check-head,.drug-checks .plan-checks{display:grid;grid-template-columns:minmax(98px,20%) repeat(2,minmax(0,1fr));gap:6px 12px;align-items:center;overflow-wrap:anywhere}
+.drug-check-head{color:#5c536e;font-size:12px;margin-top:5px}
+.drug-checks .plan-checks{padding-top:6px;border-top:1px solid #efedf5;margin:6px 0 0}
+.drug-checks .plan-checks label span{display:none}
+.drug-checks .plan-checks strong{font-weight:600}
+.attribute-editor .fixed-drug-fields .row{display:block;margin:0}
+.attribute-editor .fixed-detail-fields textarea.ta,.attribute-editor .fixed-drug-fields textarea.ta{display:block;min-height:38px;field-sizing:content;resize:vertical;margin-top:4px;font-size:13px;line-height:1.6;padding:8px}
+.attribute-editor .drug-checks .plan-checks textarea.ta{margin-top:0}
+@container drug-checks (max-width:540px){
+  .drug-check-head{display:none}
+  .drug-checks .plan-checks{grid-template-columns:minmax(0,1fr)}
+  .drug-checks .plan-checks label{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px;align-items:baseline}
+  .drug-checks .plan-checks label span{display:block}
+}
+.attribute-editor .drug-box{border:0;border-radius:0;border-top:1px solid var(--line);padding:0;margin-bottom:6px}
+.attribute-end{display:flex;justify-content:flex-end;padding:8px 16px 12px}
+.attribute-end .mini-btn{background:var(--purple);border-color:var(--purple);color:#fff}
+.inline-editor .row :is(.vl,.ta){min-width:0;max-width:100%}
+@media(max-width:640px){
+  .fixed-summary{padding:0 12px}
+  .fixed-summary>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .patient-fields>summary span{display:block;margin-left:16px}
+  .rx-hd{gap:5px}
+}
+.rx-id{color:#66528e;font-size:11px;font-weight:700}
+.rx-name{flex:1;min-width:150px}
+.rx-name-inp{background:transparent;border:0;border-bottom:1px dashed #b8aace;color:#3c2f5e;font-size:14px;font-weight:700;width:100%;padding:2px 0}
+.rx-name-inp::placeholder{color:#766e81}
+.rx-chip{font-size:11px;color:#554b66;padding:3px 5px;white-space:nowrap}
+.rx-scene-edit{font:inherit;background:#fff;color:#3c2f5e;border:1px solid #d7c8ee;border-radius:6px;cursor:pointer;max-width:100%}
+.rx-scene-edit:hover,.rx-scene-edit:focus-visible{background:#f4f1f8}
+.rx-scene-edit option{color:#223049;background:#fff}
+.rx-sec{padding:11px 16px;border-bottom:1px solid #edf0f5}
+.rx-sec:last-child{border-bottom:0}
+.rx-sec .st{font-size:11px;font-weight:700;color:#5b6675;margin-bottom:7px}
+.drugs{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.dc{border:1px solid #bfd4f2;border-radius:8px;padding:8px 11px;background:#f5f9ff;min-width:150px}
+.dc .dn{font-weight:700;color:#24578e;font-size:12px}
+.dc .dd{font-size:10.5px;color:#6b7a90;margin-top:2px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.box{border:1px solid #d8e4f4;border-radius:8px;padding:8px 10px;background:#f5f9ff}
+.box .k{font-size:10px;color:#6b7a90}
+.box .v{font-size:12px;font-weight:700;color:#24578e;margin-top:2px}
+.ifbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#f4f1f8;border-radius:8px;padding:8px 10px}
+.kw{font-weight:700;color:#66528e}
+.cond{background:#fff;border:1px solid #d8c8ee;border-radius:6px;padding:3px 8px;font-size:11px}
+.op{font-weight:700;color:#66528e}
+.then{background:#e8f7ee;border:1px solid #bfe6cf;border-radius:6px;padding:3px 8px;color:#0f9d58;font-weight:600;font-size:11px}
+.li{font-size:11px;padding:3px 0;line-height:1.6}
+.ev{display:inline-block;background:#e8f7ee;border:1px solid #bfe6cf;border-radius:6px;padding:2px 7px;font-size:10px;color:#0f9d58;margin:0 4px 3px 0}
+.rx-view .mini-btn{margin-top:7px}
+.rx-edit{background:#fafcff;border:1px dashed #cbd9e8;border-radius:8px;padding:10px 12px}
+.rx-edit .row{margin-bottom:8px}
+.rx-edit .mini-btn{margin-top:6px}
+.srule{display:flex;gap:5px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #e0e9f5;border-radius:7px;padding:6px 8px;margin-bottom:6px}
+.srule .sel{max-width:150px}
+.srule .inp{flex:1;min-width:120px}
+@media(max-width:760px){.grid3{grid-template-columns:1fr 1fr}.rx-name-inp{font-size:14px}}

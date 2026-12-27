@@ -1,0 +1,92 @@
+/* 三个阅读入口共用搜索控件与高亮，避免改写可供标注选取的报告原文。 */
+.report-find{display:flex;align-items:center;gap:5px;min-width:0;padding:5px 10px;background:#faf9fd;color:#49415f;font-size:12px}
+.report-find input{flex:1 1 70px;min-width:0;max-width:32rem;padding:5px 8px;border:1px solid #c9c5d7;border-radius:5px;font:inherit;color:inherit;background:#fff}
+.report-find output{white-space:nowrap;font-variant-numeric:tabular-nums}
+.report-find button{flex:none;padding:3px 7px;border:1px solid #d4cede;border-radius:5px;background:#fff;color:#54456e;font:inherit;cursor:pointer}
+.report-find button:disabled{opacity:.45;cursor:default}
+#evidencePanel:has(#evidenceBody[hidden]) .report-find{display:none}
+#trial-report>.report-find{position:sticky;top:0;z-index:1}
+#rawReports .report-layout{height:min(640px,calc(100dvh - 145px))}
+::highlight(report-find-side),::highlight(report-find-raw),::highlight(report-find-trial){background:#ffeb88;color:#352c13}
+::highlight(report-find-side-current),::highlight(report-find-raw-current),::highlight(report-find-trial-current){background:#ffa942;color:#35210a}
+
+/* 病例切换与标注步骤分开；病例目录中的示例不会计入正式病例。 */
+#root>[role="status"],#root>[role="alert"],#root>a{display:block;margin:28px 32px;color:#554679}
+.case-picker{display:inline-flex;align-items:stretch;min-width:0;max-width:100%;border:1px solid #dbd4eb;background:#faf9fd;border-radius:8px}
+.case-picker button,.case-picker select{background:transparent;border:0;color:#443861;font-weight:600}
+.case-picker button{padding:0 10px;line-height:32px;font-size:22px}
+.case-picker button:disabled{color:#bdb8c9;cursor:default}
+.case-picker button:hover:not(:disabled){background:#eeeaf7}
+.case-picker select{padding:3px 5px;min-width:0;border-inline:1px solid #e6e0f2;cursor:pointer}
+.case-picker select:focus-visible{outline:2px solid #675192}
+.topbar .case-meta .visit-note{margin-inline-start:10px}
+.simulation-guide{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;max-width:920px;margin:0 auto 12px;padding-bottom:8px;border-bottom:1px solid #e7e3f0;color:#66528e;font-size:13px;line-height:1.5}
+.simulation-guide strong{margin-right:5px}
+.simulation-guide button{background:none;border:0;color:#215ba7;font:inherit;cursor:pointer;min-height:30px;padding:3px 2px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c5d5ed}
+.simulation-guide button:hover,.simulation-guide button:focus-visible{text-decoration-color:currentColor}
+.simulation-guide button:disabled{color:#737988;text-decoration:none;cursor:default}
+.simulation-guide span{color:#9382ad}
+@media(max-width:680px){
+  .simulation-guide{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+  .simulation-guide strong{grid-column:1/-1}
+  .simulation-guide button{text-align:left;min-height:36px}
+  .simulation-guide span{display:none}
+}
+.draft-status{color:#5e4988;font-variant-numeric:tabular-nums}
+.draft-status.clean{color:#176b56}
+.draft-status:is(.error,.conflict,.retrying){color:#9c431b;font-weight:600}
+.draft-notice{position:sticky;top:0;z-index:25;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px clamp(12px,2vw,32px);background:#fff9ed;border-bottom:1px solid #edd6b4;color:#773a19;font-size:13px}
+.draft-notice [role="alert"]{flex:1 1 340px;line-height:1.55}
+.draft-notice .ui-btn{font-size:13px;padding:6px 10px}
+#root>.ui-btn{margin-left:32px}
+.html-paper iframe{display:block;border:0;width:100%;background:#fff}
+.html-paper iframe:not([height]),.report-placeholder{height:620px}
+.evidence-body .html-paper{padding:8px}
+.evidence-body .html-paper h3,.report-pane .html-paper h3{margin:1px 0 8px;font-size:14px;color:#3e405d}
+.evidence-body .html-paper.selected-source{border-color:#9074c4}
+.report-dialog{width:min(1240px,calc(100vw - 24px))}
+#rawReports .report-layout{height:min(850px,calc(100dvh - 148px))}
+.report-pane .html-paper{max-width:100%;padding:12px}
+.report-list button{overflow-wrap:anywhere}
+.report-list button[aria-current="true"]{background:#f3eefc;border-color:#b7a6d9;color:#513981}
+.report-list{background:#f8f7fc}
+.report-pane{padding:10px}
+.layout.fact-review.reading-first.show-evidence:not(.fact-side-collapsed) .left-stack{grid-template-rows:minmax(0,1fr)}
+.reading-first .left-stack .left{display:none}
+.reading-first .left-stack .evidence-panel{height:100%}
+.reading-first .evidence-body .html-paper h3{font-size:16px}
+.report-index{margin-top:18px}
+.report-index h3{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;color:#3e405d;font-size:15px}
+.report-index h3 span{font-size:12px;font-weight:400;color:#636e82}
+.report-index .index-rows{max-height:48dvh;overflow:auto;scrollbar-width:thin}
+.report-index button{display:grid;width:100%;align-items:baseline;grid-template-columns:26px 94px minmax(0,1fr) 16px;gap:6px;text-align:left;padding:9px 6px;border:0;background:none;border-bottom:1px solid #e5e3ec;font-size:13px;color:#282e46}
+.report-index button:hover,.report-index button[aria-current="true"]{background:#f2eefb;color:#523881}
+.report-index button span,.report-index button time{color:#616d87;font-variant-numeric:tabular-nums}
+.report-index button b{font-weight:500;overflow-wrap:anywhere}
+.report-index button:focus-visible{outline-offset:-2px}
+@media(min-width:851px){
+  /* 暂无事实时右侧只有目录，留出完整显示标题及操作按钮的宽度。 */
+  .layout.fact-review.reading-first.show-evidence:not(.fact-side-collapsed):not(.show-right){
+    grid-template-columns:minmax(0,1.32fr) minmax(385px,1fr);
+    @media(min-width:1200px){grid-template-columns:minmax(0,1fr) max(480px,40%)}
+  }
+  .layout.fact-review.reading-first.show-evidence .left-stack{height:calc(100dvh - 40px)}
+  .reading-first .evidence-head{padding:10px 14px}
+  .reading-first #reportJumpTools{display:none}
+}
+@media(max-width:850px){
+  .layout.fact-review.reading-first.show-evidence:not(.fact-side-collapsed) .left-stack{grid-template-rows:minmax(0,58dvh)}
+  .reading-first .report-index{display:none}
+  .topbar .case-meta .visit-note{margin-inline-start:0;display:block}
+}
+@media(max-width:600px){
+  .topbar{gap:8px;padding:10px 12px}
+  .topbar .case-picker{order:3;flex:1 1 100%;justify-content:space-between}
+  .case-picker select{flex:1;text-align:center}
+  .case-picker button{width:42px}
+  .report-header{padding:7px 12px}
+  .report-list button{flex-basis:148px;overflow:hidden;padding:6px 8px}
+  .report-list button b{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  .report-pane,.report-pane .html-paper{padding:5px}
+  .evidence-body{padding:6px}
+}

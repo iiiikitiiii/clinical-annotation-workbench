@@ -1,0 +1,30 @@
+[Unit]
+Description=Shared drafts for the annotation workbench
+After=local-fs.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+User=annotation-drafts
+Group=www-data
+StateDirectory=annotation-drafts
+StateDirectoryMode=0700
+RuntimeDirectory=annotation-drafts
+RuntimeDirectoryMode=0750
+UMask=0007
+Environment=WEB_ROOT=/srv/annotation
+ExecStart=/usr/bin/node /usr/local/lib/annotation-drafts/drafts.cjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+InaccessiblePaths=-/etc/nginx -/etc/letsencrypt -/srv/annotation/cases
+
+[Install]
+WantedBy=multi-user.target
