@@ -93,6 +93,12 @@ function rubricSources(){
   for(const gap of state.missingInformation){
     if(gap.item.trim())add(gap.id,'待补充事项','待补充事项',[gap.item,gap.insufficiency,gap.decisionImpact]);
   }
+  if(activePathway103()){
+    const {plans,paths}=projectPathway103(activePathway103());
+    for(const p of plans)add(p.id,'治疗方案',p.scenario,[p.text,p.details.path,p.details.priority,p.reasoning]);
+    for(const path of paths)add(path.id,'治疗路径',path.scenario,path.stages.map(s=>s.name));
+    return sources;
+  }
   for(const issue of state.existingIssues){
     if(issue.problem.trim())add(issue.id,'已有问题处置','已有问题处置',[issue.problem,issue.action,issue.management]);
   }
@@ -255,6 +261,18 @@ function rubricInput(data){
       tasks:g.tasks.filter(t=>tasks.has(taskKey(t.path_id,t.stage_id)))
     })).filter(g=>g.tasks.length);
   }
+  // 保留分支层级和无需处理的去向。结果正文已由 plans 提供，不重复发送。
+  if(data.treatment_path){
+    const byNode=new Map(data.plans.map(p=>[p.node_id,p.id]));
+    input.treatment_path=data.treatment_path.nodes.flatMap(n=>{
+      const plan_id=byNode.get(n.id);
+      if(plan_id&&!visiblePlans.has(plan_id))return [];
+      const row={id:n.id,parent:n.parent,type:n.type,name:plan_id?undefined:n.name,plan_id,
+        flow:n.flow,p0:n.p0,plan_relation:n.plan_relation,branch_result:n.branch_result,target:n.target,
+        missing_ids:n.refs?.filter(id=>gaps.some(g=>g.id===id))};
+      return citesAnalysisFact(row)?[]:[row];
+    });
+  }
   if(gaps.length)input.missing_information=gaps;
   // 同一问题即使关联多份方案也只传一份，保留可见方案的编号。
   const issues=(data.existing_issues||[]).filter(row=>row.problem.trim()&&!citesAnalysisFact(row))
@@ -277,6 +295,7 @@ function rubricRequest(input){
     '只输出 JSON 对象 {"items":[{"type":"事实","criterion":"单一可核对的要求","when":"适用条件","accept":"什么表述可以满足，包括等价说法和关键边界","refs":["F001"]}]}。type 只可选 '+rubricKinds.join('、')+'。各字段必填。每项使用简明中文，给医生直接阅读。when 无条件时写“始终”，有条件时写出明确前提。',
     '所有 report_usage=explicit 的事实各生成且只生成一条事实型要求，refs 只含对应的一个事实ID。事实池中只有发送的事实可以出题或作为规则依据。其余事实仅供医生分析，不得通过结论、理由、方案或路径间接把这些背景材料列为要求。医生独立标注的结论、缺口和方案可以直接评测。不要把只用于复评的资料当作本次门诊已知的信息。不要要求复述原始编号或固定措辞。',
     '覆盖每个有内容的临床结论及其确定性、必要依据和信息缺口，按 gaps.item 与 accept 判定。证据未知时保留未知，不能归为阴性或不满足条件。每个方案和条件分支都应有可核对的标准，区分条件性讨论与现在就执行。适用条件写病例状态或报告任务要求，避免仅因报告省略一个主题就跳过该项。用报告中可见的表述判定。多个评分点考同一临床判断时只保留一处。区分并行评估和同步实施治疗。针对上游条件、互斥、择一、并行或分开评估生成关系要求。无标注的内容不出题，候选方案不做无条件必选。不要重复考同一件事。',
+    ...(input.treatment_path?['以 treatment_path 的 parent 层级为准，节点数字仅用于连接，不得用于 refs。按 plan_id 查阅方案和决策依据，分支互斥，continue 表示无需额外处理并继续。AND 共同采用，OR 择一采用。单独核对 P0 优先处置与首选、备选，不把不同分支的方案合并要求。']:[]),
     '有 treatment_stages 时按 order 从小到大执行阶段，同号阶段并行，序号允许不连续。每个阶段对应一项独立决策，tasks 中唯一的引用用 path_id 和 stage_id 指向 paths 中的阶段记录，只评一次。并行决策不推断为同步治疗。阶段或分支上的 plan_uses 记录此处方案的个体信息，优先于同一方案的通用信息，不能套用到其他位置。阶段依据自动沿用，只核对一次。',
     '方案关系按 stage_id 及具体分支归属。plan_ids 表示整组成员，不能再把 from 和 to 重复计为两两关系。alternative 为备选择一，concurrent 为联合或同步，sequential 按成员顺序先后实施。禁止联用是本病例治疗计划的安全限制，不从分支互斥推断禁忌。',
     '阶段的 judgment_ids 是医生为该阶段关联的临床结论，方案的 judgment_ids 只属于该方案。分别核对依据，避免重复评测，不据此推断分支条件已经满足。',

@@ -39,7 +39,7 @@ function intranetFixture() {
   const project = path.resolve(__dirname, '..');
   fs.copyFileSync(path.join(project, '标注工作台.html'), path.join(store.root, 'index.html'));
   fs.mkdirSync(path.join(store.root, 'assets'));
-  for (const file of ['loader.js', 'editors.js', 'workbench.css', 'workbench.js']) {
+  for (const file of ['loader.js', 'editors.js', 'pathway.js', 'workbench.css', 'workbench.js']) {
     fs.copyFileSync(path.join(project, 'assets', file), path.join(store.root, 'assets', file));
   }
   return store;

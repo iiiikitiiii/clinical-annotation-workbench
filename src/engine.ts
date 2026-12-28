@@ -99,6 +99,7 @@ export interface AnnotationEditor {
   pinnedStageRows: Set<string>;
   renderRubrics(): void;
   loadCaseRubricExample(): Promise<void>;
+  updateTreatment103(value:NonNullable<Annotations["treatment103"]>): void;
   exportCaseJSON(): void;
 }
 

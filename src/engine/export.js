@@ -136,12 +136,13 @@ function caseAnnotations(){
       ...annotationBases(g)
     }))}:{}),
     // 已发生问题独立导出一次，空白占位只在草稿中保留。
+    ...(activePathway103()?projectPathway103(activePathway103()):{
     ...(issues.length?{existing_issues:issues.map(({id,problem,action,management,planIds})=>({
       id,problem,action,management,plan_ids:[...planIds]
     }))}:{}),
     plans:planProjection(),
     paths:annotationPaths(),
-    treatment_stages:annotationTreatmentStages(),
+    treatment_stages:annotationTreatmentStages()}),
     negative_rubrics:state.negativeRubrics.map(item=>{
       const draft=rubricDrafts.get(item.id);
       const {id,category,description,severity,penalty,trigger,exception,refs,confirmed}=draft||item;

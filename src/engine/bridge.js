@@ -36,5 +36,5 @@ window.annotationEditor={
   safetyTargets,coveredSafety,planSafetyReference,needsTemplateReview,planIncludesDrugs,planSummaryMeta,stageRouteHeadings,planLocationsById,
   setTreatmentScenario,treatmentLocations,treatmentLocation,attachStagePlan,treatmentEditorHTML,mountStages,unmountStages,
   netRefresh,netSnapshotOpen,openPlanStage,openPlanCard,hoverPathStage,clickPathStage,leaveStageLane,
-  exitStageHover,setStageView,pinnedStageRows,renderRubrics,loadCaseRubricExample,exportCaseJSON
+  exitStageHover,setStageView,pinnedStageRows,renderRubrics,loadCaseRubricExample,updateTreatment103,exportCaseJSON
 };

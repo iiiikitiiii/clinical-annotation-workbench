@@ -37,7 +37,7 @@ function loadSite(root) {
   const html = add('index.html', 'text/html');
   if (html.includes('id="offline-data"')) throw Error('双击版入口不能用于内网共享草稿');
   files.set('/', files.get('/index.html'));
-  for (const js of ['loader', 'workbench', 'editors']) add('assets/' + js + '.js', 'text/javascript');
+  for (const js of ['loader', 'workbench', 'editors', 'pathway']) add('assets/' + js + '.js', 'text/javascript');
   add('assets/workbench.css', 'text/css');
   const catalog = JSON.parse(add('catalog.json', 'application/json'));
   if (!Array.isArray(catalog) || !catalog.length) throw Error('病例清单为空');

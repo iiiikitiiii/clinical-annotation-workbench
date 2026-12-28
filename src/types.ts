@@ -226,6 +226,7 @@ export interface Route {
   branches: Map<string, { key: string; label: string; ids: string[]; draft: boolean }[]>;
 }
 export interface Annotations {
+  treatment103?: {draft: {data:unknown[],selected:number,completed92:string},result:Record<string,unknown>};
   mode: 'A' | 'B';
   step: Step;
   cancer: string;

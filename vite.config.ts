@@ -31,6 +31,7 @@ function offlineEntry(): Plugin {
   return {
     name: 'workbench-offline-entry',
     async generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'pathway.js', source: readFileSync(resolve(root, 'src/plans/pathway/editor.js'), 'utf8') });
       this.emitFile({ type: 'asset', fileName: 'loader.js', source: await load() });
       this.emitFile({ type: 'asset', fileName: 'editors.js', source: editorScript() });
     },
@@ -39,6 +40,11 @@ function offlineEntry(): Plugin {
       server.middlewares.use(async (req, res, next) => {
         const url = req.url?.split('?')[0];
         if (url?.startsWith(PREFIX)) return drafts(req, res);
+        if (url === '/assets/pathway.js') {
+          res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+          res.end(readFileSync(resolve(root, 'src/plans/pathway/editor.js'), 'utf8'));
+          return;
+        }
         if (url === '/assets/editors.js' || url === '/assets/loader.js') {
           res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
           res.end(url.endsWith('/loader.js') ? await load() : editorScript());

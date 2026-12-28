@@ -1,3 +1,4 @@
+import { Pathway, isPathway103, showDecision103 } from './plans/pathway/Pathway';
 import { useLayoutEffect } from 'react';
 import { flushSync } from 'react-dom';
 import { data, editor, facts, state } from './engine';
@@ -117,7 +118,8 @@ function SimulationGuide() {
   }
   const showDecision = () => {
     navigate(3);
-    editor.openPlanStage('PT001', 'PT001-S2');
+    if (isPathway103()) showDecision103();
+    else editor.openPlanStage('PT001', 'PT001-S2');
   };
   const task = state.paths.some(p => p.id === 'PT001' && p.stages.some(s => s.id === 'PT001-S2'));
   return <nav className="simulation-guide" aria-label="模拟病例的标注示例">
@@ -145,7 +147,7 @@ function Heading() {
       {!state.cancer && <option value="" disabled>请选择癌种</option>}
       {editor.CANCERS.map(cancer => <option key={cancer}>{cancer}</option>)}
     </select></label>
-    <button className="ui-btn" hidden={page === 'B'} onClick={() => toggleSide('left')} id="leftToggle"
+    <button className="ui-btn" hidden={page === 'B'||(page===3&&isPathway103())} onClick={() => toggleSide('left')} id="leftToggle"
       aria-expanded={page === 1 ? !collapsed : left} aria-controls="leftStack">
       {page === 1 ? (collapsed ? '展开病历与事实' : '收起病历与事实') : (left ? '收起' : '展开') + leftTitle}
     </button>
@@ -177,7 +179,7 @@ function Workspace() {
   return <div id="workspace" data-step={page}>
     {page === 1 && <FactReview />}
     {page === 2 && <ClinicalReview />}
-    {page === 3 && <Plans />}
+    {page === 3 && !isPathway103() && <Plans />}
     {page === 'B' && <section className="mr-layout">
       <button id="trial-back" className="mini-btn" onClick={() => {
         navigate(4);
@@ -216,6 +218,8 @@ function Toast() {
 }
 
 export function App() {
+  useUI(s => s.revision);
+  const modern=isPathway103();
   useUI(s => s.factVersion);
   const page = useUI(s => s.page);
   const review = page === 1;
@@ -224,15 +228,16 @@ export function App() {
   const left = useUI(s => s.left);
   const right = useUI(s => s.right);
   const classes = ['layout', (page === 2 || page === 3) && 'annotation-layout', review && 'fact-review', review && !facts.length && 'reading-first', review && sidebar && 'fact-side-collapsed',
-    review && !sidebar && enabled && 'show-evidence', left && 'show-left', right && 'show-right'].filter(Boolean).join(' ');
+    review && !sidebar && enabled && 'show-evidence', left && !(modern && page===3) && 'show-left', right && 'show-right'].filter(Boolean).join(' ');
   return <>
     <Header />
     {sharedDraft && <DraftNotice draft={sharedDraft} />}
     <div className={classes}>
-      {page === 3 ? <PlanSidebar /> : <FactSidebar />}
+      {page === 3 ? (modern ? null : <PlanSidebar />) : <FactSidebar />}
       <div role="main">
         <Steps /><Heading />
         {data.simulated && <SimulationGuide />}
+        {modern && <Pathway active={page===3} />}
         <Workspace /><Bottom />
       </div>
       <GuideSidebar />

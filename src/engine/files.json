@@ -18,6 +18,7 @@
   "src/engine/treatment.js",
   "src/engine/plan-uses.js",
   "src/engine/plan-groups.js",
+  "src/engine/pathway103.js",
   "src/engine/rules.js",
   "src/engine/drafts.js",
   "src/engine/export.js",

@@ -22,6 +22,7 @@ function captureDraft(){
   return JSON.stringify({
     version:5,facts,
     annotations:{cancer,scenario,judgments,missingInformation,existingIssues,plans,negativeRubrics,paths,checklist,
+      ...(state.treatment103?{treatment103:state.treatment103}:{}),
       treatmentStages:state.treatmentStages??treatmentStages()},
     review:{newId:review.newId,reportId:review.reportId,section:review.section,
       drafts:[...factDrafts],beforeDeletion:[...review.beforeDeletion]},
